@@ -29,6 +29,8 @@ export interface OpenAugiSettings {
   recentActivityDefaults: RecentActivitySettings;
   contextGatheringDefaults: ContextGatheringDefaults;
   taskDispatch: TaskDispatchSettings;
+  /** What opens the chat picker in a note; empty turns it off. */
+  chatLinkTrigger: string;
 }
 
 export const DEFAULT_SETTINGS: OpenAugiSettings = {
@@ -71,5 +73,6 @@ export const DEFAULT_SETTINGS: OpenAugiSettings = {
     contextTempDir: '/tmp/openaugi',
     maxContextChars: 200000,
     repoPaths: []
-  }
+  },
+  chatLinkTrigger: '@@'
 }; 

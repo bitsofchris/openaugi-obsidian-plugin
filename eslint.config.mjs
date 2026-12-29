@@ -40,6 +40,8 @@ export default defineConfig([
           brands: [
             "OpenAugi",
             "OpenAI",
+            "Claude",
+            "Codex",
             "Obsidian",
             "Dataview",
             "Markdown",

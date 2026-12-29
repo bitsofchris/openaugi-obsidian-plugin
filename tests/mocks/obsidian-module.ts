@@ -36,6 +36,7 @@ export class Plugin {
   addSettingTab(_t: any) {}
   addStatusBarItem() { return null; }
   registerEvent(_e: any) {}
+  registerEditorSuggest(_s: any) {}
   loadData(): Promise<any> { return Promise.resolve(null); }
   saveData(_d: any): Promise<void> { return Promise.resolve(); }
 }
@@ -86,7 +87,41 @@ export const Platform = {
   isMobile: false,
   isDesktop: true,
   isDesktopApp: true,
+  isMacOS: true,
+  isWin: false,
 };
+
+export class EditorSuggest<T> {
+  app: any;
+  context: any = null;
+  constructor(app: any) { this.app = app; }
+  setInstructions(_i: any[]) {}
+}
+
+export type SearchMatches = [number, number][];
+
+/**
+ * Stand-in for Obsidian's fuzzy matcher: letters in order, any gap. Scores are
+ * negative like the real one's, closer to 0 for tighter and earlier matches.
+ */
+export function prepareFuzzySearch(query: string) {
+  return (text: string): { score: number; matches: SearchMatches } | null => {
+    const matches: SearchMatches = [];
+    let at = 0;
+    for (const letter of query.toLowerCase()) {
+      const found = text.toLowerCase().indexOf(letter, at);
+      if (found < 0) return null;
+      matches.push([found, found + 1]);
+      at = found + 1;
+    }
+    const first = matches[0][0];
+    return { score: -(at - first - query.length) - first / 100, matches };
+  };
+}
+
+export function renderMatches(el: any, text: string, _matches: SearchMatches | null) {
+  el.textContent = text;
+}
 
 export class MarkdownView {}
 export class WorkspaceLeaf {}

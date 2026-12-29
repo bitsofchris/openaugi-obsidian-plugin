@@ -17,6 +17,7 @@ A comprehensive reference for navigating and extending this Obsidian plugin.
 | Task dispatch service (deprecated) | [services/task-dispatch-service.ts](../src/services/task-dispatch-service.ts) |
 | Task dispatch types | [types/task-dispatch.ts](../src/types/task-dispatch.ts) |
 | Context modals | [ui/context-gathering-modal.ts](../src/ui/context-gathering-modal.ts), [ui/context-selection-modal.ts](../src/ui/context-selection-modal.ts), [ui/context-preview-modal.ts](../src/ui/context-preview-modal.ts) |
+| Chat links (`@@` picker) | [services/chat-session-service.ts](../src/services/chat-session-service.ts), [ui/chat-link-suggest.ts](../src/ui/chat-link-suggest.ts) — see [CHAT_LINKS.md](CHAT_LINKS.md) |
 | Session list modal | [ui/session-list-modal.ts](../src/ui/session-list-modal.ts) |
 | Dataview API shims | [types/dataview.ts](../src/types/dataview.ts) |
 | Error message helper | [utils/errors.ts](../src/utils/errors.ts) |
@@ -41,6 +42,7 @@ src/
 │   ├── distill-service.ts               # Content aggregation, link traversal
 │   ├── context-gathering-service.ts     # Unified discovery orchestration
 │   ├── task-file-service.ts             # Pending task files → OpenAugi/Tasks/ (watcher trigger)
+│   ├── chat-session-service.ts          # Lists Claude and Codex chats, builds links to them
 │   └── task-dispatch-service.ts         # tmux session & agent dispatch (deprecated)
 ├── types/
 │   ├── plugin.ts                        # Plugin interface
@@ -56,6 +58,7 @@ src/
 │   ├── context-selection-modal.ts       # Stage 2: Checkbox selection
 │   ├── context-preview-modal.ts         # Stage 3: Preview & action
 │   ├── prompt-selection-modal.ts        # Custom prompt picker
+│   ├── chat-link-suggest.ts             # The @@ chat picker popup
 │   ├── session-list-modal.ts            # Task dispatch session list
 │   └── recent-activity-modal.ts         # (Legacy)
 └── utils/

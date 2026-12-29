@@ -12,6 +12,8 @@ import { TaskFileService, stripFrontmatter } from './services/task-file-service'
 import type { TaskDispatchService } from './services/task-dispatch-service';
 import { OpenAugiSettingTab } from './ui/settings-tab';
 import { LoadingIndicator } from './ui/loading-indicator';
+import { ChatLinkSuggest } from './ui/chat-link-suggest';
+import { ChatSessionService } from './services/chat-session-service';
 import { SessionListModal } from './ui/session-list-modal';
 import { sanitizeFilename, createFileWithCollisionHandling } from './utils/filename-utils';
 import { PromptSelectionModal, PromptSelectionConfig } from './ui/prompt-selection-modal';
@@ -212,6 +214,13 @@ export default class OpenAugiPlugin extends Plugin {
           modal.open();
         }
       });
+    }
+
+    // Chat picker — desktop only: it reads the Claude and Codex apps' session lists.
+    if (Platform.isDesktop) {
+      this.registerEditorSuggest(
+        new ChatLinkSuggest(this.app, new ChatSessionService(), () => this.settings.chatLinkTrigger)
+      );
     }
 
     // Add settings tab

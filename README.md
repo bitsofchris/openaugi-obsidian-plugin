@@ -71,6 +71,14 @@ For **Augi: Distill selection**, select the text you want distilled first — th
 
 ---
 
+### Link a Claude or Codex chat
+
+Type `@@` in any note to see your recent Claude and Codex desktop chats, keep typing to search them by name, and press Enter to insert a link that opens the chat in its app. Desktop only. See [Chat links](docs/CHAT_LINKS.md).
+
+![Typing @@ in a note, picking a chat by name, and getting a link to it](docs/images/chat-links.gif)
+
+---
+
 ## Commands
 
 | Command | Purpose |
@@ -137,6 +145,9 @@ Settings are in **Settings → OpenAugi**.
 - Include backlinks (default: on)
 - Journal section filtering
 
+**Chat links:**
+- Chat picker trigger (default: `@@`; empty turns it off)
+
 **Task Dispatch (deprecated):**
 - Terminal app (iTerm2 or Terminal.app)
 - tmux path (auto-detected or manual)
@@ -184,6 +195,10 @@ or save it locally instead.
   servers.
 - The **Save context** command and the Augi agent-task commands make no network
   requests at all.
+- **Files read outside your vault:** the `@@` chat picker reads the session lists
+  the Claude and Codex desktop apps keep on your computer, only while you use it,
+  to show chat titles. It never changes them or sends them anywhere. An empty
+  trigger in settings turns it off.
 
 ---
 

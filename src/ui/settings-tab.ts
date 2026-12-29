@@ -407,6 +407,25 @@ export class OpenAugiSettingTab extends PluginSettingTab {
       );
 
     // Task Dispatch Settings Header
+    new Setting(containerEl).setName('Chat links').setHeading();
+
+    new Setting(containerEl)
+      .setName('Chat picker trigger')
+      .setDesc('Type this in a note to link a Claude or Codex chat by name. Leave empty to turn it off. Desktop only.')
+      .addText(text => {
+        text
+          .setPlaceholder('@@')
+          .setValue(this.plugin.settings.chatLinkTrigger);
+        onBlurAsync(text.inputEl, async () => {
+          const value = text.getValue().trim();
+          if (value !== this.plugin.settings.chatLinkTrigger) {
+            this.plugin.settings.chatLinkTrigger = value;
+            await this.plugin.saveSettings();
+          }
+        });
+        return text;
+      });
+
     new Setting(containerEl).setName('Task dispatch (deprecated)').setHeading();
     containerEl.createEl('p', {
       text: 'Task Dispatch launches tmux sessions directly from the plugin and is '
