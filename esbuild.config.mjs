@@ -35,6 +35,9 @@ const context = await esbuild.context({
 		...builtins.map(m => `node:${m}`)],
 	format: "cjs",
 	target: "es2018",
+	// Obsidian's renderer can't resolve `import("node:fs")`, only `require` can.
+	// This compiles our lazy imports to a lazy `require`, still untouched on mobile.
+	supported: { "dynamic-import": false },
 	logLevel: "info",
 	sourcemap: prod ? false : "inline",
 	treeShaking: true,
